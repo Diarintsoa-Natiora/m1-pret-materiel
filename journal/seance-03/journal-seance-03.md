@@ -241,8 +241,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 aucune pour le moment
 - **Part du travail assistée par l'IA** (estimation en %) : 25%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1. augmentation des modules pourrait rendre complexe le suivi de code 
-  2. il n'y a pas encore de 
+  1. augmentation des modules pourrait rendre complexe le suivi de code (on doit creer des classes)
+  2. il n'y a pas encore de controller
   3. il n'y a pas encore de modele
 - **Question à poser en début de séance 4** : comment on va integrer le controller et modele
 
