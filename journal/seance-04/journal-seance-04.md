@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 18 :36 | 1 | j'ai rempli les  trous de Database.php et Equipement.php , j'ai aussi cree les 4 methodes | je ne savais pas quelle est la difference entre Sthis-> et Self:: | je me suis documenter et en tirer la bonne reponse
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -49,7 +49,10 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
 > Réponse :
-
+- static signifie creer  une methode appartenant a  une classe mais pas a une instance
+- on a conserve la connexion dans une propriete statique pour qu'elle soit partageable par toutes les methodes de la classe
+- self:: permet d'accéder aux propriétés et méthodes statiques de la classe, ou aux constantes de classe.
+  $this-> permet d'accéder aux propriétés et méthodes non statiques de l'objet courant. Il nécessite donc une instance de la classe.
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
 > Réponse :
