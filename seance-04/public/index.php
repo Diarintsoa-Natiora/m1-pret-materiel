@@ -1,17 +1,10 @@
 <?php
-session_start();
-include __DIR__ . '/../src/config.php';
-include __DIR__ . '/../src/router.php';
-include __DIR__ . '/../src/actions.php';
-include __DIR__ . '/../src/helpers.php';
+require __DIR__ . '/../config/config.php';
+require RACINE . '/app/autoload.php';
+require RACINE . '/app/helpers.php';
 
-header('Content-Type: text/html; charset=UTF-8');
+use App\Core\Request;
+use App\Core\Router;
 
-$routes = require __DIR__ . '/../src/routes.php';
-
-$Methode = $_SERVER['REQUEST_METHOD'] ;
-$URI = $_SERVER['REQUEST_URI'] ;
-$Chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$Requête  = $_SERVER['QUERY_STRING'] ?? '';
-
-repartir($Methode, chemin_courant(),$routes);
+$routeur = new Router(require RACINE . '/config/routes.php');
+$routeur->repartir(new Request());

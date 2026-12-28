@@ -37,8 +37,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 18 :36 | 1 | j'ai rempli les  trous de Database.php et Equipement.php , j'ai aussi cree les 4 methodes | je ne savais pas quelle est la difference entre Sthis-> et Self:: | je me suis documenter et en tirer la bonne reponse
-| | 2 | | | |
+| 18 :36 | 1 | j'ai rempli les 5 trous de Database.php et Equipement.php , j'ai aussi cree les 4 methodes | je ne savais pas quelle est la difference entre Sthis-> et Self:: | je me suis documenter et en tirer la bonne reponse
+|19:04 | 2 | j'ai rempli les 3 trous de autoload.php et index.php | la difficulte etait vraiment de savoir que fait le fichier autoload, je pouvais pas remplir le prefixe et le '/' de str_replace | je me suis documenter connaitre `App` et `/` `Request` sont les bonnes reponses, j'ai ensuite creer un script pour tester |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -56,11 +56,13 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
 > Réponse :
+- Php appelle la fonction chargeur lorsque j'utilise une classe qui n'est pas encore charge en memoire  .
+- Si le nom du fichier ne correspond pas, on obtiendra une erreur de not found
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
 > Réponse :
-
+- 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
 > Réponse :

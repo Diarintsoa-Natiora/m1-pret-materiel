@@ -16,9 +16,9 @@ class Equipement
     {
         $equipements = []; 
 
-        if($search !== '') {
+        if($q !== '') {
             $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
-            $stmt->execute(["%$search%"]);
+            $stmt->execute(["%$q%"]);
             $equipements = $stmt->fetchAll();
         } else {
             $stmt = Database::connexion()->query('SELECT * FROM equipements  ORDER BY reference');
