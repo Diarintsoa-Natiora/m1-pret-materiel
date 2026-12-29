@@ -14,41 +14,41 @@ function erreur(int $code, array $erreurs): void
 {
     http_response_code($code);
     ob_start();
-    require __DIR__ . '/../templates/erreur.php';
+    require __DIR__ . '/Views/erreur.php';
     $content = ob_get_clean();
-    require __DIR__ . '/../templates/layout.php';
+    require __DIR__ . '/Views/layout.php';
 }
 
-function classe_etat(string $etat): string {
-    return match ($etat) {
-        'Disponible' => 'success',
-        'En panne' => 'danger',
-        'Prêté' => 'warning',
-        default => 'success',
-    };
-}
+// function classe_etat(string $etat): string {
+//     return match ($etat) {
+//         'Disponible' => 'success',
+//         'En panne' => 'danger',
+//         'Prêté' => 'warning',
+//         default => 'success',
+//     };
+// }
 
 function url(string $path = ''){
     return BASE_URL . '/' . ltrim($path, '/');
 }
 
-function vue($gabarit, $donnees, $title){
+// function vue($gabarit, $donnees, $title){
     
-    extract($donnees);
+//     extract($donnees);
 
-    ob_start();
+//     ob_start();
 
-    require __DIR__ . '/../templates/' . $gabarit . '.php';
+//     require __DIR__ . '/../Views/' . $gabarit . '.php';
     
-    $content = ob_get_clean();
+//     $content = ob_get_clean();
 
-    require __DIR__ . '/../templates/layout.php';
-}
+//     require __DIR__ . '/../Views/layout.php';
+// }
 
-function rediriger(string $path = ''){
-    header('Location: ' . url($path));
-    exit;
-}
+// function rediriger(string $path = ''){
+//     header('Location: ' . url($path));
+//     exit;
+// }
 
 function definir_flash(string $message, string $type = 'success'): void
 {

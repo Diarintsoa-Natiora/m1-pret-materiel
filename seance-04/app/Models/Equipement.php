@@ -5,6 +5,8 @@ use App\Core\Database;
 
 class Equipement
 {
+     
+
     public static function trouver(int $id): array|false
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE id = :id');
@@ -50,5 +52,12 @@ class Equipement
     {
         $stmt = Database::connexion()->query('SELECT etat, COUNT(id) as total FROM equipements GROUP BY etat');
         return $stmt->fetchAll();
+    }
+    public static function historique(int $equipementId): array
+    {
+        $historique = Database::connexion()->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
+        $historique->execute([$equipementId]);
+        $historique = $historique->fetchAll();
+        return $historique;
     }
 }

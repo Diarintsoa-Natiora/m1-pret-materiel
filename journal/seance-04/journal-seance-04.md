@@ -39,7 +39,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 | 18 :36 | 1 | j'ai rempli les 5 trous de Database.php et Equipement.php , j'ai aussi cree les 4 methodes | je ne savais pas quelle est la difference entre Sthis-> et Self:: | je me suis documenter et en tirer la bonne reponse
 |19:04 | 2 | j'ai rempli les 3 trous de autoload.php et index.php | la difficulte etait vraiment de savoir que fait le fichier autoload, je pouvais pas remplir le prefixe et le '/' de str_replace | je me suis documenter connaitre `App` et `/` `Request` sont les bonnes reponses, j'ai ensuite creer un script pour tester |
-| | 3 | | | |
+|19:43 | 3 |j'ai tout refactoriser tous les codes : creer la classe request pour centraliser les methodes (methode,chemin...) , j'ai ensuite modifier Router pour qu'il creer une instance controller, j'ai defini tous les controller et methodes (Pret et equipement)|j'ai eu des difficulter sur l'emplacement des nouvelles code (ex:   $instance = new $controleur($request); $instance->$methode_controleur(...$trouve); ),j'ai aussi eu des diffculte concernant l'utisation de static et $this->; |j'ai du me documenter , comment instancer le controller dynamiquement, Ne pas utiliser $this dans une fonction static, |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -61,8 +61,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
-- 
+> Réponse : 
+- la methode `erreur()` est public pour que la methode peut etre appelee directement en dehors de l'instance (ici, c'est le router qui l'appelle)
+- le regroupement de la validation dans le modele permet de rendre le controller plus leger et permet de le centraliser (pas de duplication et plus de coherent)
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
 > Réponse :
