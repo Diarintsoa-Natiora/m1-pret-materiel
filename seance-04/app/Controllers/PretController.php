@@ -100,4 +100,10 @@ class PretController extends Controller {
         }
     }
 
+    public function enRetard(){
+        $Prets = Pret::enRetard();
+       
+        $this->vue('retard', ['titre' => 'Prets en retard','Prets' => $Prets], 'Prets en retard');
+    }
+
 }

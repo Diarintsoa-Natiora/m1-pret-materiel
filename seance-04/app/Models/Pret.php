@@ -2,6 +2,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use DateTime;
 
 class Pret
 {
@@ -43,6 +44,13 @@ class Pret
             $erreurs[] = 'Les deux dates (sortie et retour prévu) sont obligatoires.';
         } elseif ($date_retour < $date_sortie) {
             $erreurs[] = 'La date de retour prévu ne peut pas être antérieure à la date de sortie.';
+        } elseif ($date_sortie && $date_retour) {
+            $date_sortie_obj = new DateTime($date_sortie);
+            $date_retour_obj = new DateTime($date_retour);
+            $interval = $date_sortie_obj->diff($date_retour_obj);
+            if ($interval->days >14) {
+                $erreurs[] = 'La durée du prêt ne peut pas dépasser 14 jours.';
+            }
         }
 
         if (empty($equipement)) {
@@ -116,6 +124,12 @@ class Pret
             return 'Une erreur s\'est produite lors de la transaction :' . $e->getMessage();
         }
         
+    }
+
+    public static function enRetard(): array
+    {
+        $stmt = Database::connexion()->query("SELECT * FROM prets join equipements ON prets.equipement_id = equipements.id WHERE date_retour_effective IS NULL AND date_retour_prevue < DATE('now')");
+        return $stmt->fetchAll();
     }
 
 }

@@ -10,5 +10,6 @@ return [
     ['GET',  '#^/prets/nouveau$#',          [PretController::class, 'action_formulaire'] ],
     ['POST', '#^/prets/nouveau$#',          [PretController::class, 'enregistrer'] ],
     ['GET', '#^/prets/([0-9]+)/retour$#',   [PretController::class, 'action_retour'] ],
-    ['POST', '#^/prets/([0-9]+)/retour$#',  [PretController::class, 'action_retour_formulaire'] ]
+    ['POST', '#^/prets/([0-9]+)/retour$#',  [PretController::class, 'action_retour_formulaire'] ],
+    ['GET', '#^/prets/retard$#',            [PretController::class, 'enRetard'] ],
 ];
