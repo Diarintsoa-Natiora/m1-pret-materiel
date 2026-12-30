@@ -40,7 +40,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 18 :36 | 1 | j'ai rempli les 5 trous de Database.php et Equipement.php , j'ai aussi cree les 4 methodes | je ne savais pas quelle est la difference entre Sthis-> et Self:: | je me suis documenter et en tirer la bonne reponse
 |19:04 | 2 | j'ai rempli les 3 trous de autoload.php et index.php | la difficulte etait vraiment de savoir que fait le fichier autoload, je pouvais pas remplir le prefixe et le '/' de str_replace | je me suis documenter connaitre `App` et `/` `Request` sont les bonnes reponses, j'ai ensuite creer un script pour tester |
 |19:43 | 3 |j'ai tout refactoriser tous les codes : creer la classe request pour centraliser les methodes (methode,chemin...) , j'ai ensuite modifier Router pour qu'il creer une instance controller, j'ai defini tous les controller et methodes (Pret et equipement)|j'ai eu des difficulter sur l'emplacement des nouvelles code (ex:   $instance = new $controleur($request); $instance->$methode_controleur(...$trouve); ),j'ai aussi eu des diffculte concernant l'utisation de static et $this->; |j'ai du me documenter , comment instancer le controller dynamiquement, Ne pas utiliser $this dans une fonction static, |
-| | 4 | | | |
+| 30/12/2026 09:30 | 4 | j'ai creer un script qui a permis de tester tous les fonctions| je ne savais pas comment supprimer le databasea cause de la connexion nom fermer| on a utilise if (is_file(DB_FILE)) {unlink(DB_FILE);} apres avoir fermer la connexion par une methode dedie Database:fermer()|
 | | 5 | | | |
 | | 6 | | | |
 
@@ -66,7 +66,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 - le regroupement de la validation dans le modele permet de rendre le controller plus leger et permet de le centraliser (pas de duplication et plus de coherent)
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : 
+- les parties qui restent impossibles a tester sont: les routages , les gestions http , les vues, les sessions  car nous sommes dans une ligne de commande sans navigateur,sans server web et sans requete http
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
